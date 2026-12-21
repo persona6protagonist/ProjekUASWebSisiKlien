@@ -1,0 +1,21 @@
+CARA MENGGANTI FOTO KASIR DENGAN MUKA TEMAN-TEMAN:
+=====================================================
+
+1. Siapkan foto wajah teman kalian (format .jpg, .png, atau .webp).
+   Sebaiknya foto berbentuk persegi (1:1) agar pas di lingkaran avatar.
+
+2. Simpan file foto tersebut ke dalam folder ini:
+   mini-market-simulator/assets/cashiers/
+   Contoh nama file:
+   - teman1.jpg
+   - teman2.jpg
+   - teman3.jpg
+   - teman4.jpg
+
+3. Buka file: js/data.js
+   Lalu cari bagian "DAFTAR AVATAR KASIR (MUKA TEMAN)".
+   Ubah nama file "teman1.svg" menjadi "teman1.jpg" (sesuai nama file fotomu).
+
+4. ATAU cara paling gampang tanpa ubah kode:
+   Buka halaman Login -> Daftar Kasir Baru -> klik tombol
+   "Upload Foto Muka Teman" langsung dari browser!
