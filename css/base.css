@@ -1,0 +1,61 @@
+/* ==============================================================================
+   MINI MARKET SIMULATOR - BASE.CSS
+   ==============================================================================
+   CSS dasar yang dipakai SEMUA halaman:
+   1. Variabel warna & font + reset + body
+   2. Tombol 3D gaya arcade (.btn)
+   ============================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+/* ------------------------------------------------------------------------------
+   1. VARIABEL WARNA & FONT
+   ------------------------------------------------------------------------------ */
+:root {
+  --green: #2ECC71;
+  --green-dark: #27AE60;
+  --green-soft: #DCFCE7;
+  --yellow: #F1C40F;
+  --yellow-dark: #D4AC0D;
+  --orange: #E67E22;
+  --orange-dark: #D35400;
+  --blue: #3498DB;
+  --blue-dark: #2980B9;
+  --blue-soft: #E0F2FE;
+  --red: #E74C3C;
+  --red-dark: #C0392B;
+  --purple: #8B5CF6;
+
+  --bg-page: #F4FBF7;
+  --bg-card: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-soft: #E2E8F0;
+
+  --font-title: 'Fredoka', 'Quicksand', cursive, sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+/* Reset dasar agar tampilan konsisten di semua browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#D1FAE5 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
