@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Market Simulator – Beranda</title>
+  <!-- Memanggil file CSS utama -->
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVBAR ATAS (Hanya Logo Brand & Status Kasir jika sudah Login)
+       ========================================================================== -->
+  <header class="home-navbar">
+    <div class="brand-pill">
+      <span>🛒</span>
+      <span>Mini Market Simulator</span>
+    </div>
+
+    <!-- Wadah status login (otomatis diisi lewat JavaScript di bawah) -->
+    <div id="homeUserBadge"></div>
+  </header>
+
+  <!-- ==========================================================================
+       KONTEN UTAMA BERANDA
+       Berisi penjelasan singkat website + 2 tombol utama: Main & Dashboard
+       ========================================================================== -->
+  <main class="home-main">
+    <section class="hero-card">
+
+      <!-- Kolom Kiri: Penjelasan Singkat & 2 Tombol Utama -->
+      <div>
+        <span class="hero-badge">✨ Game Edukasi Kasir &amp; Berhitung Anak</span>
+        <h1 class="hero-title">Jadi Kasir Seru di <span>Mini Market Simulator!</span></h1>
+
+        <p class="hero-desc">
+          Selamat datang di <strong>Mini Market Simulator</strong>! Di website ini kamu bisa bermain peran
+          menjadi kasir mini market yang ramah dan pintar. Pindai belanjaan pembeli karakter
+          <strong>Brainrot lucu</strong>, hitung total harga serta uang kembalian dengan tepat,
+          dan kumpulkan jumlah pelanggan terbanyak untuk menjadi juara di Dashboard!
+        </p>
+
+        <!-- HANYA ADA DUA TOMBOL UTAMA: MAIN & DASHBOARD -->
+        <div class="hero-actions" style="margin-bottom: 0;">
+          <a href="pages/login.html" id="btnHomePlay" class="btn btn-green btn-lg">
+            <span>🎮</span> Main
+          </a>
+          <a href="pages/dashboard.html" class="btn btn-orange btn-lg">
+            <span>🏆</span> Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Pratinjau Karakter Pembeli Brainrot -->
+      <aside class="hero-showcase">
+        <div class="showcase-title">🌟 Pembeli Brainrot Siap Belanja!</div>
+        <div class="showcase-grid">
+          <div class="showcase-char">
+            <img src="assets/characters/tralalero.jpg" alt="Tralalero Tralala">
+            <span>Tralalero Tralala</span>
+          </div>
+          <div class="showcase-char">
+            <img src="assets/characters/tungtung.jpg" alt="Tung Tung Tung Sahur">
+            <span>Tung Tung Sahur</span>
+          </div>
+          <div class="showcase-char">
+            <img src="assets/characters/cappuccina.jpg" alt="Ballerina Cappuccina">
+            <span>Ballerina Cappuccina</span>
+          </div>
+          <div class="showcase-char">
+            <img src="assets/characters/lirili.jpg" alt="Lirili Larila">
+            <span>Lirili Larila</span>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="game-footer">
+    <strong>Mini Market Simulator</strong> &bull; Belajar Berhitung &amp; Melayani Pembeli dengan Seru
+  </footer>
+
+  <!-- Script Pengelola LocalStorage & Data -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    /**
+     * Logika sederhana halaman Beranda:
+     * - Jika kasir sudah login di LocalStorage, tombol "Main" langsung menuju pages/game.html.
+     * - Jika belum login, tombol "Main" mengarah ke pages/login.html agar login dulu.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = StorageManager.getCurrentUser();
+      const btnPlay = document.getElementById('btnHomePlay');
+      const badgeBox = document.getElementById('homeUserBadge');
+
+      if (user) {
+        btnPlay.href = 'pages/game.html';
+        badgeBox.innerHTML = `
+          <div class="user-status-pill">
+            <img src="${resolveAssetPath(user.photo)}" alt="${user.name}">
+            <span>Kasir Aktif: ${user.name}</span>
+            <a href="pages/login.html" style="color:#2563EB; margin-left:6px; font-size:0.8rem;">(Ganti)</a>
+          </div>
+        `;
+      } else {
+        btnPlay.href = 'pages/login.html';
+        badgeBox.innerHTML = `
+          <div class="user-status-pill" style="padding: 6px 14px; color: #64748B;">
+            <span>🔒 Belum Login (Klik Main untuk Login)</span>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
