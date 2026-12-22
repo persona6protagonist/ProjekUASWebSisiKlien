@@ -199,5 +199,58 @@ const StorageManager = {
     if (!user) return;
     user.photo = newPhoto;
     this.saveState(state);
+  },  
+  /**
+   * 9. Mencatat keberhasilan melayani 1 pelanggan & menambah koin hadiah.
+   * Dipanggil setiap kali transaksi pembayaran & kembalian sukses!
+   */
+  recordCustomerServed(rewardCoins = 500) {
+    const state = this.getState();
+    const user = state.users.find(u => u.username === state.currentUser);
+    if (!user) return null;
+
+    user.customersServed = (user.customersServed || 0) + 1;
+    user.coins = (user.coins || 0) + rewardCoins;
+    user.lastPlayed = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+    this.saveState(state);
+    return user;
+  },
+
+  /**
+   * 10. Mengambil data Dashboard Leaderboard yang sudah diurutkan.
+   * Diurutkan dari pelanggan terbanyak (customersServed DESC).
+   */
+  getLeaderboard() {
+    const state = this.getState();
+    // Salin array lalu urutkan (sort) dari nilai terbesar ke terkecil
+    return [...state.users].sort((a, b) => {
+      if (b.customersServed !== a.customersServed) {
+        return b.customersServed - a.customersServed;
+      }
+      return (b.coins || 0) - (a.coins || 0);
+    });
+  },
+
+  /**
+   * 11. Cek & ubah pengaturan suara (Mute / Unmute).
+   */
+  isSoundEnabled() {
+    return this.getState().soundEnabled !== false;
+  },
+
+  toggleSound() {
+    const state = this.getState();
+    state.soundEnabled = !this.isSoundEnabled();
+    this.saveState(state);
+    return state.soundEnabled;
+  },
+ /**
+* 12. Reset ulang seluruh data LocalStorage ke kondisi awal.
+*/
+  resetAllData() {
+    const freshCopy = JSON.parse(JSON.stringify(DEFAULT_APP_STATE));
+    this.saveState(freshCopy);
+    return freshCopy;
   }
 };
