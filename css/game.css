@@ -1,0 +1,368 @@
+/* ------------------------------------------------------------------------------
+   6. HALAMAN PERMAINAN KASIR (PAGES/GAME.HTML)
+   ------------------------------------------------------------------------------ */
+.main-hud {
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--border-soft);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cashier-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #EFF6FF;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  padding: 4px 14px 4px 6px;
+}
+
+.cashier-badge-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #FFFFFF;
+  border: 2px solid var(--blue);
+}
+
+.cashier-badge-name {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--blue-dark);
+  font-size: 0.98rem;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FEF9E7;
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+.stat-pill img {
+  width: 22px;
+  height: 22px;
+}
+
+.stat-pill-val {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.game-container {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.main-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 18px;
+}
+
+/* Kotak Pembeli Karakter Brainrot (Kiri) */
+.customer-card-box {
+  background: #FFFFFF;
+  border: 4px solid #E2E8F0;
+  border-radius: 26px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.customer-avatar-wrapper {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  border-radius: 24px;
+  background: #FFFDF7;
+  border: 4px solid #FDE68A;
+  padding: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.customer-avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.customer-mood-tag {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #FFFFFF;
+  border: 3px solid var(--yellow);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.customer-name-title {
+  background: var(--orange);
+  color: #FFFFFF;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+.customer-tag-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 3px;
+  margin-bottom: 10px;
+}
+
+.customer-bubble {
+  width: 100%;
+  background: #F8FAFC;
+  border: 2px solid #CBD5E1;
+  border-radius: 18px;
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.order-items-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.88rem;
+}
+
+.order-row.done {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #166534;
+}
+
+.order-thumb {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Kotak Kasir & Conveyor Belt (Kanan) */
+.cashier-station-box {
+  background: #FFFFFF;
+  border: 4px solid #E2E8F0;
+  border-radius: 26px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.cashier-screen-header {
+  background: #1E293B;
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lcd-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.lcd-label {
+  color: #94A3B8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.lcd-number {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #4ADE80;
+}
+
+.conveyor-belt-track-wrap {
+  position: relative;
+  background: #334155;
+  border-radius: 20px;
+  padding: 14px;
+  border: 4px solid #475569;
+  min-height: 155px;
+  display: flex;
+  align-items: center;
+}
+
+.scanner-laser-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: rgba(239, 68, 68, 0.75);
+  box-shadow: 0 0 12px #EF4444;
+  pointer-events: none;
+}
+
+.conveyor-track {
+  width: 100%;
+  overflow-x: auto;
+  padding: 6px;
+}
+
+.conveyor-empty-msg {
+  width: 100%;
+  text-align: center;
+  color: #CBD5E1;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.conveyor-item-chip {
+  background: #FFFFFF;
+  border: 3px solid var(--yellow);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 105px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.conveyor-item-chip:hover {
+  transform: scale(1.06);
+}
+
+.conveyor-item-chip img {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+}
+
+.conveyor-item-chip span {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.conveyor-item-chip small {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+/* Rak Produk Bawah */
+.shelf-station-box {
+  background: #FFFFFF;
+  border: 4px solid #E2E8F0;
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.shelf-title {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.products-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 12px;
+}
+
+.product-item-card {
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.product-item-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  background: #F0FDF4;
+}
+
+.product-item-card img {
+  width: 54px;
+  height: 54px;
+}
+
+.product-item-name {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.product-item-price {
+  background: var(--green-soft);
+  color: #166534;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
