@@ -1,0 +1,24 @@
+/* topbar.css - topbar umum untuk login & dashboard (Orang A) */
+
+/* ------------------------------------------------------------------------------
+   4. HALAMAN TOPBAR UMUM (Login & Dashboard)
+   ------------------------------------------------------------------------------ */
+.page-topbar {
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--border-soft);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-topbar-title {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Kasir Terbaik – Mini Market Simulator</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/topbar.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOPBAR HALAMAN DASHBOARD
+       ========================================================================== -->
+  <header class="page-topbar">
+    <div class="page-topbar-title">
+      <span>🏆</span>
+      <span>Dashboard Peringkat Kasir</span>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-outline btn-sm">← Beranda</a>
+      <a href="login.html" id="btnPlayFromDashboard" class="btn btn-green btn-sm">🎮 Main Sekarang</a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       KONTEN DASHBOARD LEADERBOARD (DATA DARI LOCALSTORAGE)
+       Memperlihatkan siapa kasir yang paling banyak melayani pelanggan Brainrot
+       ========================================================================== -->
+  <main class="dashboard-container">
+
+    <!-- 1. Kartu Ringkasan Statistik -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon" style="background:#DBEAFE;">🧑‍💼</div>
+        <div>
+          <small>Total Kasir Terdaftar</small>
+          <strong id="statTotalCashiers">0</strong>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon" style="background:#DCFCE7;">👥</div>
+        <div>
+          <small>Total Pembeli Dilayani</small>
+          <strong id="statTotalServed">0</strong>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon" style="background:#FEF3C7;">👑</div>
+        <div>
+          <small>Kasir Paling Banyak Melayani</small>
+          <strong id="statTopLeaderName" style="font-size:1.25rem;">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Podium 3 Kasir Terbaik (Juara 1, 2, 3) -->
+    <section>
+      <h2 style="font-family:var(--font-title); margin-bottom:14px; font-size:1.3rem;">
+        🌟 Podium Kasir Juara (Berdasarkan Pembeli Terbanyak)
+      </h2>
+      <div class="podium-grid" id="podiumGrid"></div>
+    </section>
+
+    <!-- 3. Tabel Peringkat Lengkap Semua Kasir -->
+    <section class="leaderboard-card">
+      <div class="leaderboard-header">
+        <div>
+          <h2 style="font-family:var(--font-title); font-size:1.25rem;">📊 Daftar Lengkap Peringkat Kasir</h2>
+          <small style="color:#64748B; font-weight:600;">
+            Data otomatis diperbarui dan disimpan di <code>localStorage</code> browser.
+          </small>
+        </div>
+
+        <button id="btnResetDashboard" class="btn btn-red btn-sm">
+          🔄 Reset Data Contoh
+        </button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Nama Kasir</th>
+              <th>Pelanggan Dilayani</th>
+              <th>Total Koin</th>
+              <th>Aktivitas Terakhir</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="game-footer">
+    <strong>Mini Market Simulator</strong> &bull; Data Leaderboard tersimpan aman di LocalStorage
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
