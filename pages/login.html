@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Kasir – Mini Market Simulator</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/topbar.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOPBAR HALAMAN LOGIN
+       ========================================================================== -->
+  <header class="page-topbar">
+    <div class="page-topbar-title">
+      <span>🔐</span>
+      <span>Login Kasir Mini Market</span>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <a href="../index.html" class="btn btn-outline btn-sm">← Beranda</a>
+      <a href="dashboard.html" class="btn btn-orange btn-sm">🏆 Dashboard</a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       KARTU LOGIN & DAFTAR KASIR BARU (SIMPAN KE LOCALSTORAGE)
+       ========================================================================== -->
+  <main class="auth-container">
+    <div class="auth-card">
+
+      <!-- Tombol Pindah Tab: Masuk vs Daftar Kasir Baru -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" data-target="panelLogin">Masuk Kasir (Login)</button>
+        <button type="button" class="auth-tab-btn" data-target="panelRegister">Daftar Kasir Baru</button>
+      </div>
+
+      <!-- Kotak Notifikasi Error / Sukses -->
+      <div id="authAlert" style="display:none; padding:12px 16px; border-radius:14px; font-weight:700; margin-bottom:16px;"></div>
+
+      <!-- PANEL 1: FORM MASUK KASIR -->
+      <section id="panelLogin" class="auth-panel active">
+        <p style="color:#64748B; font-weight:600; margin-bottom:12px;">
+          Pilih profil kasir di bawah ini atau ketik username &amp; PIN untuk mulai bermain:
+        </p>
+
+        <!-- Daftar Akun Kasir yang Sudah Tersimpan di LocalStorage -->
+        <div id="quickAccountsGrid" class="quick-accounts-grid"></div>
+
+        <form id="loginForm">
+          <div class="form-field">
+            <label for="loginUsername">Username Kasir</label>
+            <input type="text" id="loginUsername" class="form-input" placeholder="Contoh: Asmara" required>
+          </div>
+
+          <div class="form-field">
+            <label for="loginPin">PIN Rahasia (Akun contoh PIN: 1234)</label>
+            <input type="password" id="loginPin" class="form-input" placeholder="Masukkan PIN 4 angka" maxlength="10" required>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-lg" style="width:100%;">
+            <span>🚀</span> Masuk &amp; Mulai Main
+          </button>
+        </form>
+      </section>
+
+      <!-- PANEL 2: FORM DAFTAR KASIR BARU -->
+      <section id="panelRegister" class="auth-panel">
+        <form id="registerForm">
+          <div class="form-field">
+            <label for="regName">Nama Lengkap Kasir</label>
+            <input type="text" id="regName" class="form-input" placeholder="Contoh: Eli Asmara" maxlength="24" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-field">
+              <label for="regUsername">Username (untuk Login)</label>
+              <input type="text" id="regUsername" class="form-input" placeholder="Contoh: eli" maxlength="16" required>
+            </div>
+            <div class="form-field">
+              <label for="regPin">Buat PIN (4 Angka)</label>
+              <input type="password" id="regPin" class="form-input" placeholder="1234" maxlength="10" required>
+            </div>
+          </div>
+
+          <!-- Pemilih Avatar Cepat -->
+          <div class="form-field">
+            <label>Pilih Avatar Kasir</label>
+            <div class="photo-picker-wrap">
+              <img id="registerPhotoPreview" src="../assets/cashiers/teman1.svg" alt="Preview Avatar Kasir" class="photo-preview-circle">
+
+              <div style="flex:1; min-width:220px;">
+                <div style="font-size:0.85rem; color:#64748B; font-weight:700; margin-bottom:8px;">
+                  Pilih avatar cepat:
+                </div>
+                <div id="presetPhotosRow" class="preset-photos-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-lg" style="width:100%;">
+            <span>✨</span> Daftar &amp; Mulai Main
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
