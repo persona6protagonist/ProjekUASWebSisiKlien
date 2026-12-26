@@ -301,12 +301,222 @@ const CashierGame = {
     });
   },
 
-  // Menampilkan total belanja di layar mesin kasir
+  // Scan barcode barang di conveyor belt
+  scanItem(index) {
+    const item = this.conveyorItems[index];
+    if (!item) return;
+
+    this.conveyorItems.splice(index, 1);
+
+    const orderItem = this.customer.shoppingList.find(i => i.id === item.id);
+    if (orderItem) {
+      orderItem.scannedQty += 1;
+    }
+
+    SoundFX.playScannerBeep();
+    this.currentTotal += item.price;
+    this.updateScreenTotal(this.currentTotal);
+
+    this.renderShoppingList();
+    this.renderConveyorBelt();
+
+    // Jika jumlah item > 1 dan baru saja selesai discan semua -> Kuis Perkalian
+    if (orderItem && orderItem.qty > 1 && orderItem.scannedQty === orderItem.qty) {
+      setTimeout(() => {
+        const quiz = MathEngine.makeMultiplicationQuiz(orderItem);
+        this.showMathDialog(quiz, (ok) => {
+          if (ok) {
+            SoundFX.playSuccess();
+            this.showToast('Benar! Perkalianmu tepat sekali!', 'success');
+          } else {
+            SoundFX.playWrong();
+            this.showToast('Belum tepat, yuk perhatikan lagi perkaliannya!', 'error');
+          }
+        });
+      }, 280);
+    }
+  },
+
   updateScreenTotal(amount) {
     document.getElementById('screenCashierTotal').textContent = formatRupiah(amount);
   },
 
-  // Mengubah ikon tombol suara sesuai status mute / unmute
+  // Klik tombol "Selesai & Bayar"
+  checkoutOrder() {
+    if (!this.customer) return;
+
+    const stillNeeded = this.customer.shoppingList.some(i => i.scannedQty < i.qty);
+    if (stillNeeded) {
+      SoundFX.playWrong();
+      this.showToast('Masih ada barang pesanan yang belum di-scan!', 'warning');
+      return;
+    }
+
+    if (this.customer.divisionTask && !this.customer.divisionDone) {
+      SoundFX.playWrong();
+      this.showToast('Selesaikan dulu pembagian bingkisannya ya!', 'warning');
+      this.openDivisionModal();
+      return;
+    }
+
+    // Kuis Penjumlahan Total Belanja
+    const addQuiz = MathEngine.makeAdditionQuiz(this.customer.shoppingList, this.customer.grandTotal);
+    this.showMathDialog(addQuiz, (ok) => {
+      if (ok) {
+        SoundFX.playSuccess();
+        this.showToast('Total belanja benar! Sekarang hitung kembalian ya.', 'success');
+        setTimeout(() => this.openCashDrawerModal(), 500);
+      } else {
+        SoundFX.playWrong();
+        this.showToast('Hitungan total belanja belum pas, coba lagi ya!', 'error');
+      }
+    });
+  },
+
+  // Modal Laci Uang Kasir (Menghitung Kembalian)
+  openCashDrawerModal() {
+    this.selectedChange = 0;
+    SoundFX.playCashDrawer();
+
+    document.getElementById('billAmountText').textContent = formatRupiah(this.customer.grandTotal);
+    document.getElementById('paidAmountText').textContent = formatRupiah(this.customer.customerPayment);
+    document.getElementById('changeGivenText').textContent = formatRupiah(0);
+    document.getElementById('cashDrawerModal').classList.add('active');
+  },
+
+  validateCustomerChange() {
+    const expected = this.customer.expectedChange;
+
+    if (this.selectedChange === expected) {
+      document.getElementById('cashDrawerModal').classList.remove('active');
+      SoundFX.playSuccess();
+
+      // Simpan penambahan 1 pelanggan dilayani + 500 koin ke LocalStorage!
+      const rewardCoins = 500;
+      const updatedUser = StorageManager.recordCustomerServed(rewardCoins);
+      if (updatedUser) {
+        this.syncHUD(updatedUser);
+      }
+
+      document.getElementById('customerMoodEmoji').textContent = '🤩';
+      document.getElementById('customerBubbleText').textContent = `"${this.customer.thanks}"`;
+
+      const box = document.getElementById('customerBox');
+      box.classList.remove('anim-walk-in', 'anim-happy', 'anim-wobble');
+      box.classList.add('anim-happy');
+
+      this.showToast(`Transaksi Sukses! +1 Pelanggan & +${formatRupiah(rewardCoins)} Koin!`, 'success');
+
+      // Otomatis panggil pembeli Brainrot berikutnya setelah 2 detik
+      setTimeout(() => {
+        this.serveNewCustomer();
+      }, 2000);
+    } else {
+      SoundFX.playWrong();
+      document.getElementById('customerMoodEmoji').textContent = '😅';
+      document.getElementById('customerBubbleText').textContent = '"Hmm, uang kembaliannya kayaknya belum pas nih..."';
+
+      const diff = this.selectedChange - expected;
+      if (diff > 0) {
+        this.showToast(`Kembalian kelebihan ${formatRupiah(diff)}! Klik Ulangi ya.`, 'error');
+      } else {
+        this.showToast(`Kembalian masih kurang ${formatRupiah(Math.abs(diff))}!`, 'error');
+      }
+    }
+  },
+
+  // Modal Mini-Game Pembagian Bingkisan
+  openDivisionModal() {
+    const task = this.customer.divisionTask;
+    if (!task) return;
+
+    document.getElementById('divTaskDesc').textContent =
+      `Bagikan ${task.total} ${task.itemName} ke dalam ${task.bags} kantong secara sama rata!`;
+
+    const pool = document.getElementById('divisionItemPool');
+    const bagsArea = document.getElementById('divisionBagsArea');
+    pool.innerHTML = '';
+    bagsArea.innerHTML = '';
+
+    for (let b = 0; b < task.bags; b++) {
+      const bag = document.createElement('div');
+      bag.className = 'div-bag-box';
+      bag.dataset.bag = b;
+      bag.innerHTML = `
+        <div class="div-bag-header">Kantong #${b + 1} (<span class="bag-count-val">0</span>)</div>
+        <div class="div-bag-items"></div>
+      `;
+      bagsArea.appendChild(bag);
+    }
+
+    let turn = 0;
+    for (let i = 0; i < task.total; i++) {
+      const candy = document.createElement('div');
+      candy.className = 'div-item-candy';
+      candy.innerHTML = `<img src="${resolveAssetPath(task.itemImg)}" alt="${task.itemName}">`;
+
+      candy.addEventListener('click', () => {
+        if (candy.parentElement !== pool) return;
+        const targetBag = bagsArea.querySelector(`.div-bag-box[data-bag="${turn}"]`);
+        const itemsBox = targetBag.querySelector('.div-bag-items');
+        itemsBox.appendChild(candy);
+        targetBag.querySelector('.bag-count-val').textContent = itemsBox.children.length;
+        SoundFX.playClick();
+        turn = (turn + 1) % task.bags;
+      });
+
+      pool.appendChild(candy);
+    }
+
+    document.getElementById('divisionModal').classList.add('active');
+  },
+
+  // Helper membuka modal kuis pilihan ganda
+  showMathDialog(quiz, callback) {
+    document.getElementById('mathQuizTitle').textContent = quiz.title;
+    document.getElementById('mathQuizQuestion').textContent = quiz.question;
+    document.getElementById('mathQuizFormula').textContent = quiz.formula;
+
+    const optionsArea = document.getElementById('mathQuizOptions');
+    optionsArea.innerHTML = '';
+
+    quiz.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-yellow';
+      btn.style.width = '100%';
+      btn.style.marginBottom = '10px';
+      btn.style.fontSize = '1.1rem';
+      btn.textContent = formatRupiah(opt);
+
+      btn.addEventListener('click', () => {
+        document.getElementById('mathModal').classList.remove('active');
+        callback(opt === quiz.correctAnswer);
+      });
+
+      optionsArea.appendChild(btn);
+    });
+
+    document.getElementById('mathModal').classList.add('active');
+  },
+
+  // Menampilkan notifikasi kecil di pojok kanan bawah
+  showToast(message, type = 'info') {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const icon = type === 'success' ? '🌟' : type === 'error' ? '⚠️' : '💡';
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 2800);
+  },
+
   updateSoundIcon() {
     const btn = document.getElementById('btnToggleSound');
     if (btn) {
@@ -314,23 +524,68 @@ const CashierGame = {
     }
   },
 
-  // ------------------------------------------------------------------
-  // SEMENTARA (stub): akan diganti dengan kode asli di Hari 5-6
-  // ------------------------------------------------------------------
-  scanItem(index) {
-    console.log('scanItem belum dibuat (Hari 5)', index);
-  },
-
-  openDivisionModal() {
-    console.log('openDivisionModal belum dibuat (Hari 6)');
-  },
-
-  showToast(message) {
-    alert(message); // diganti toast sungguhan di Hari 6
-  },
-
+  // Mengikat seluruh event tombol di halaman game.html
   bindEvents() {
-    // diisi di Hari 6
+    document.getElementById('btnCheckoutAction').addEventListener('click', () => this.checkoutOrder());
+
+    document.getElementById('btnClearConveyor').addEventListener('click', () => {
+      this.conveyorItems = [];
+      this.renderConveyorBelt();
+      SoundFX.playClick();
+    });
+
+    // Tombol pecahan uang kembalian
+    document.querySelectorAll('.money-bill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.val, 10);
+        this.selectedChange += val;
+        document.getElementById('changeGivenText').textContent = formatRupiah(this.selectedChange);
+        SoundFX.playClick();
+      });
+    });
+
+    document.getElementById('btnResetMoneyChange').addEventListener('click', () => {
+      this.selectedChange = 0;
+      document.getElementById('changeGivenText').textContent = formatRupiah(0);
+      SoundFX.playClick();
+    });
+
+    document.getElementById('btnSubmitChange').addEventListener('click', () => {
+      this.validateCustomerChange();
+    });
+
+    // Tombol Reset & Cek Pembagian Bingkisan
+    document.getElementById('btnResetDiv').addEventListener('click', () => this.openDivisionModal());
+    document.getElementById('btnCheckDiv').addEventListener('click', () => {
+      const pool = document.getElementById('divisionItemPool');
+      if (pool.children.length > 0) {
+        SoundFX.playWrong();
+        this.showToast(`Masih ada ${pool.children.length} barang yang belum dibagi ke kantong!`, 'warning');
+        return;
+      }
+
+      const task = this.customer.divisionTask;
+      const bags = document.querySelectorAll('#divisionBagsArea .div-bag-box');
+      const allEqual = Array.from(bags).every(b => b.querySelectorAll('.div-item-candy').length === task.perBag);
+
+      if (allEqual) {
+        SoundFX.playSuccess();
+        this.customer.divisionDone = true;
+        document.getElementById('divisionModal').classList.remove('active');
+        this.renderShoppingList();
+        this.showToast(`Hebat! ${task.total} : ${task.bags} = ${task.perBag} tiap kantong!`, 'success');
+      } else {
+        SoundFX.playWrong();
+        this.showToast('Jumlah di tiap kantong belum sama rata, coba ulangi!', 'error');
+      }
+    });
+
+    // Tombol Mute / Unmute Suara
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      const enabled = StorageManager.toggleSound();
+      this.updateSoundIcon();
+      if (enabled) SoundFX.playClick();
+    });
   }
 };
 
