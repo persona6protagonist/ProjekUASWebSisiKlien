@@ -1,0 +1,107 @@
+/* responsive.css - tampilan HP dan tablet untuk semua halaman (Orang A)
+   Muat file ini PALING AKHIR di <head> setiap halaman, setelah CSS lainnya. */
+
+/* ------------------------------------------------------------------
+   TABLET (lebar layar sampai 860px)
+   ------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  /* Susunan beberapa kolom menjadi satu kolom */
+  .summary-grid,
+  .podium-grid,
+  .main-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Juara 1 tampil paling atas */
+  .podium-card.rank-1 {
+    transform: none;
+    order: -1;
+  }
+
+  /* Halaman game */
+  .main-hud {
+    padding: 10px 14px;
+    justify-content: center;
+  }
+  .game-container {
+    padding: 12px 12px 24px;
+  }
+
+  /* Tabel peringkat boleh digeser ke samping */
+  .leaderboard-card {
+    overflow-x: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   HP (lebar layar sampai 560px)
+   ------------------------------------------------------------------ */
+@media (max-width: 560px) {
+  /* Beranda */
+  .home-navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 0;
+  }
+  .home-main {
+    padding: 18px 14px 28px;
+  }
+  .hero-card {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+  .hero-title {
+    font-size: 1.7rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .showcase-char img {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Login dan topbar */
+  .auth-container {
+    margin: 16px auto;
+    padding: 0 12px 28px;
+  }
+  .auth-card {
+    padding: 20px 16px;
+  }
+  .page-topbar {
+    padding: 10px 14px;
+    justify-content: center;
+  }
+
+  /* Halaman game */
+  .products-shelf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cashier-screen-header {
+    justify-content: center;
+  }
+  .cashier-screen-header .btn {
+    width: 100%;
+  }
+
+  /* Modal dan toast */
+  .modal-content-card {
+    padding: 16px;
+  }
+  .money-bills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  /* Tabel dashboard */
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+}
