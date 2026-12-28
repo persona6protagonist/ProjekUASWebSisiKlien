@@ -197,3 +197,11 @@
   border-radius: 999px;
   margin-left: 6px;
 }
+
+.game-footer {
+  text-align: center;
+  padding: 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}
